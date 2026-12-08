@@ -1,0 +1,151 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      /* Pitch-inspired dark turf gradient */
+      background: linear-gradient(135deg, #0b3d1e 0%, #166534 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .contact-container {
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 12px;
+      border-top: 6px solid #16a34a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #0f2918;
+    }
+
+    p {
+      color: #4b5563;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      color: #14532d;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #f9fafb;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #15803d;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+        body {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0;
+      overflow-x: hidden;
+      /* Fallback dark green color while image loads */
+      background-color: #0b3d1e;
+    }
+
+    /* Background image & blur layer */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      
+      /* Replace 'pitch.jpg' with your actual image file path or URL */
+      /* Dark green tint layered over the photo so the white card pops */
+      background: linear-gradient(rgba(11, 61, 30, 0.65), rgba(11, 61, 30, 0.75)), 
+                  url('https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TsASSHjzL9Lq3xlr-_PsW8EnfiVcXetjWPPIQb0verbTo0p6qNsDk71YYWV4y7CD2Jk-Uyl4tV7oSVxlgVow4Ueg_m96_MZQF-OFNBcxZjpK_MoknhiEjxyNafyxH4Gldt4ZEJS7hFMFI=s1360-w1360-h1020-rw') center/cover no-repeat;
+      
+      /* Adjust pixel value to control blur strength */
+      filter: blur(8px);
+      
+      /* Slightly scale up to hide white fuzzy edges caused by blur */
+      transform: scale(1.05);
+      
+      /* Keeps the background behind the form */
+      z-index: -1;
+    }

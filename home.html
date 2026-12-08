@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Right Soccer Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/rsa-logo-removebg.png">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="home.html" class="brand">
+        <img src="images/rsa-logo-removebg.png" alt="Right Soccer Academy Logo" width="40" height="40">
+        <span>Right Soccer Academy</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="home.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-image">
+      <div class="hero-text">
+        <h1>Welcome to Right Soccer Academy</h1>
+        <p class="hero-tagline">Train Like a Pro. Play With Passion.</p>
+        <p>Building confidence, discipline, and skill in young players on and off the pitch.</p>
+        <a href="services.html" class="hero-btn">Get Started</a>
+      </div>
+    </section>
+
+    <section class="card-container" aria-label="Academy Highlights">
+  <div id="cards">
+    <figure class="card">
+      <img src="images/rsa-6.webp" alt="Three young Right Soccer Academy players in maroon kits posing with their feet on soccer balls">
+      <figcaption>
+        <h3>Grassroots Foundation</h3>
+        <p>Introducing young players to the fundamentals of ball mastery, balance, and love for the game.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <img src="images/rsa-3.webp" alt="A young academy player receiving a gold medal on the pitch">
+      <figcaption>
+        <h3>Celebrating Achievement</h3>
+        <p>Recognizing hard work, sportsmanship, and competitive milestones on and off the field.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <img src="images/rsa-7.webp" alt="Right Soccer Academy coach giving a tactical team talk to players in neon kits">
+      <figcaption>
+        <h3>Mentorship &amp; Discipline</h3>
+        <p>Dedicated coaching focused on teamwork, game intelligence, and building confident leaders.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <a href="about.html" class="cta-btn">Learn More About Us</a>
+</section>
+
+<section class="contact-banner" aria-label="Contact Right Soccer Academy">
+  <div class="contact-banner-inner">
+    <div class="contact-banner-text">
+      <h2>Ready to Join the Academy?</h2>
+      <p>Have questions about age groups, training schedules, or trials? Reach out to our coaching team today.</p>
+    </div>
+    <a href="contact.html" class="contact-banner-btn">Contact Us</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Right Soccer Academy. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="nav-loader" aria-hidden="true"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const loader = document.getElementById("nav-loader");
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+
+      const href = link.getAttribute("href");
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        link.target === "_blank" ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
+      ) {
+        return;
+      }
+
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+
+      e.preventDefault();
+      if (!loader) {
+        window.location.href = url.href;
+        return;
+      }
+
+      loader.classList.remove("complete");
+      requestAnimationFrame(() => {
+        loader.classList.add("active");
+      });
+
+      setTimeout(() => {
+        loader.classList.add("complete");
+      }, 110);
+
+      setTimeout(() => {
+        window.location.href = url.href;
+      }, 250);
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    const loader = document.getElementById("nav-loader");
+    if (loader) {
+      loader.classList.remove("active", "complete");
+    }
+  });
+</script>
+</body>
+</html>
